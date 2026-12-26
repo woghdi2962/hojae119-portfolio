@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713"><meta name="description" content="Hojae_119 Linux-inspired cybersecurity portfolio">
+<title>HojaeOS — Hojae_119</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111914;--panel:#1a241e;--panel2:#202d25;--line:#34483b;--green:#8ee6a6;--mint:#b7f5c7;--text:#e8f0e9;--muted:#9aaa9e;--orange:#e9b875;--shadow:0 18px 55px #0009}
+*{box-sizing:border-box}html,body{height:100%;min-height:100%;margin:0}body{min-height:100dvh;font-family:"Noto Sans KR",sans-serif;color:var(--text);background:#101713;overflow:hidden}
+/* boot + login sequence */
+.boot-screen{position:fixed;inset:0;z-index:1000;animation:bootFailsafe 1ms 9s forwards;background:#050906;color:#b9d9c2;font:12px/1.8 "JetBrains Mono",monospace;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .8s ease,visibility .8s ease}
+.boot-screen.fade{opacity:0;visibility:hidden;pointer-events:none}@keyframes bootFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}.boot-inner{width:min(720px,100%)}.boot-brand{color:var(--green);font-size:clamp(25px,5vw,42px);font-weight:700;letter-spacing:-.06em;margin-bottom:22px;text-shadow:0 0 22px #8ee6a655}.boot-log{min-height:180px;color:#a9c5b0}.boot-log .ok{color:var(--green)}.boot-progress{height:3px;background:#17271c;margin-top:22px;overflow:hidden}.boot-progress span{display:block;height:100%;width:0;background:var(--green);box-shadow:0 0 12px var(--green);transition:width .35s}.login-panel{display:none;text-align:center;width:min(390px,100%);margin:0 auto;padding:28px 22px;background:#111b14;border:1px solid #38533f;border-radius:10px;box-shadow:0 20px 70px #0009}.login-panel.show{display:block;animation:loginIn .55s ease both}@keyframes loginIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.login-avatar{width:74px;height:74px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(145deg,#31583d,#17281d);border:1px solid #6e9b78;display:grid;place-items:center;font-size:34px}.login-title{font-size:18px;color:#e8f4e9}.login-sub{color:#8ea995;font-size:10px;margin:5px 0 20px}.login-user{font:600 17px "JetBrains Mono";color:var(--green);min-height:28px}.login-status{font-size:10px;color:#8ea995;margin-top:17px}.login-dots:after{content:"";animation:dots 1.2s steps(4,end) infinite}@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}.login-skip{margin-top:16px;border:1px solid #38533f;background:transparent;color:#9fb9a5;padding:7px 12px;border-radius:4px;font:10px "JetBrains Mono"}.desktop{opacity:0;transition:opacity .8s ease;min-height:100dvh;animation:desktopFailsafe 1ms 9s forwards}.desktop.ready{opacity:1}@keyframes desktopFailsafe{to{opacity:1}}
+button,a{font:inherit}button{cursor:pointer}
+.desktop{height:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 18% 18%,#31503c 0,transparent 37%),radial-gradient(ellipse at 83% 78%,#1b4938 0,transparent 34%),linear-gradient(135deg,#18271e,#0b120e 65%,#14251b)}
+.desktop:before{content:"";position:absolute;inset:0;opacity:.15;background-image:linear-gradient(30deg,transparent 49.5%,#b7f5c7 50%,transparent 50.5%),linear-gradient(150deg,transparent 49.5%,#b7f5c7 50%,transparent 50.5%);background-size:150px 150px;pointer-events:none}
+.topbar{height:38px;position:absolute;z-index:30;inset:0 0 auto;background:#111a14eF;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font:12px "JetBrains Mono";box-shadow:0 3px 15px #0003}
+.top-left,.top-right{display:flex;align-items:center;gap:17px}.activities{color:var(--mint);font-weight:700}.topitem{color:#c6d5ca}.topitem:hover{color:white}.status{color:var(--green)}
+.desktop-icons{position:absolute;top:62px;left:22px;display:grid;gap:14px;z-index:1}
+.desk-icon{width:82px;border:1px solid transparent;background:transparent;color:#f0f6f0;text-shadow:0 2px 5px #000;display:flex;align-items:center;flex-direction:column;gap:5px;padding:8px 4px;border-radius:7px;font-size:11px}
+.desk-icon:hover,.desk-icon:focus{background:#ffffff19;border-color:#ffffff30;outline:0}
+.glyph{font-size:28px;filter:drop-shadow(0 2px 4px #0008)}
+.center-mark{position:absolute;right:5.5%;top:17%;text-align:right;pointer-events:none;color:#dff4e4;text-shadow:0 3px 16px #0008}
+.center-mark .os{font:700 clamp(36px,6vw,72px) "JetBrains Mono";letter-spacing:-.08em}.center-mark .os span{color:var(--green)}
+.center-mark p{font:12px "JetBrains Mono";color:#c2d6c7;letter-spacing:.12em}
+.window{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%);width:min(850px,calc(100% - 44px));height:min(570px,calc(100% - 120px));min-height:300px;background:#17211cf5;border:1px solid #536c5a;border-radius:10px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.window.hidden{display:none}.window.max{width:calc(100% - 34px);height:calc(100% - 92px);top:calc(50% + 15px)}
+.titlebar{height:42px;flex:none;background:linear-gradient(#2a382e,#202b24);border-bottom:1px solid #45584a;display:flex;align-items:center;justify-content:space-between;padding:0 12px;cursor:move;user-select:none}
+.win-title{font:12px "JetBrains Mono";color:#dce9df;display:flex;align-items:center;gap:9px}.win-controls{display:flex;gap:7px}.win-controls button{width:22px;height:22px;border:0;border-radius:5px;background:#ffffff12;color:#dce9df;font-size:13px}.win-controls button:hover{background:#ffffff2a}
+.win-body{overflow:auto;flex:1;padding:24px;background:linear-gradient(135deg,#17221b,#111914)}
+.hero-line{font:12px "JetBrains Mono";color:var(--green);letter-spacing:.12em}.hero-title{font:700 clamp(27px,4vw,45px) "JetBrains Mono";line-height:1.15;margin:14px 0}.hero-title span{color:var(--green)}
+.intro{color:#bdcbbf;line-height:1.85;font-size:14px;max-width:660px}.quick{display:flex;gap:10px;flex-wrap:wrap;margin:21px 0}
+.btn{border:1px solid #62836a;background:#26382b;color:var(--mint);padding:9px 13px;border-radius:5px;font:11px "JetBrains Mono"}.btn:hover{background:#34523b}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:22px}.stat{background:#1e2c23;border:1px solid #344b39;padding:13px;border-radius:6px}.stat b{display:block;color:var(--green);font:600 19px "JetBrains Mono"}.stat small{font-size:10px;color:var(--muted)}
+h2{font:600 19px "JetBrains Mono";color:var(--green);margin:0 0 17px}h3{font-size:14px;margin:0 0 8px;color:#e6f0e8}
+p{line-height:1.75}.muted{color:var(--muted);font-size:12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#1e2b23;border:1px solid #354b3b;border-radius:7px;padding:15px}.card p{font-size:12px;color:#afc0b3;margin:0}.tag{font:10px "JetBrains Mono";color:var(--green);margin-bottom:8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#24362a;border:1px solid #405a46;border-radius:4px;padding:7px 9px;font:11px "JetBrains Mono";color:#d5e8d8}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.profile-grid p{font-size:13px;color:#b8c8bb}
+.terminal-body{background:#090e0b;color:#c6d9ca;font:12px/1.8 "JetBrains Mono";padding:18px;border:1px solid #314b38;border-radius:6px;min-height:230px}
+.prompt{color:var(--green)}.terminal-input{display:flex;gap:8px;margin-top:13px}.terminal-input input{flex:1;min-width:0;background:#0b120d;border:1px solid #3b5742;border-radius:4px;padding:10px;color:var(--green);font:12px "JetBrains Mono";outline:0}.terminal-input button{background:#294332;border:1px solid #52745b;color:var(--mint);padding:0 13px;border-radius:4px}
+.dock{position:absolute;z-index:25;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:8px 10px;background:#111a14d9;border:1px solid #ffffff26;border-radius:13px;box-shadow:0 8px 28px #0008;backdrop-filter:blur(12px)}
+.dock button{width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:white;font-size:23px}.dock button:hover{background:#ffffff20;transform:translateY(-4px)}.dock button.active:after{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--green);margin:1px auto 0}
+.tooltip{position:absolute;bottom:75px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#0d140f;border:1px solid #405644;padding:5px 8px;border-radius:4px;font:10px "JetBrains Mono";opacity:0;pointer-events:none}.dock button:hover .tooltip{opacity:1}
+.toast{position:absolute;z-index:40;top:52px;left:50%;transform:translateX(-50%);background:#17251b;border:1px solid #52745b;padding:8px 14px;border-radius:5px;font:11px "JetBrains Mono";opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+footer{margin-top:24px;border-top:1px solid #34483b;padding-top:12px;color:#7f9384;font:10px "JetBrains Mono"}
+@media(max-width:650px){body{overflow:hidden}.boot-screen{padding:18px;padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}.boot-log{font-size:10px;min-height:150px}.login-panel{padding:24px 16px}.topbar{padding:0 9px;font-size:10px}.top-left,.top-right{gap:9px}.desktop-icons{top:51px;left:7px;grid-template-columns:repeat(3,65px);gap:2px}.desk-icon{width:62px;font-size:9px}.glyph{font-size:23px}.center-mark{top:18%;right:7%}.center-mark .os{font-size:34px}.center-mark p{font-size:9px}.window{width:calc(100% - 14px);height:min(66dvh,620px);max-height:calc(100dvh - 150px);min-height:280px;top:53%;border-radius:9px}.titlebar{cursor:default;touch-action:pan-y}.window.max{width:calc(100% - 12px);height:calc(100% - 110px)}.win-body{padding:14px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.cards,.profile-grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:15px}.dock{bottom:8px;gap:3px;padding:6px}.dock button{width:39px;height:39px;font-size:21px}}
+</style>
+</head>
+<body>
+<div class="boot-screen" id="bootScreen" aria-live="polite">
+  <div class="boot-inner">
+    <div class="boot-brand">hojae<span style="color:#b7f5c7">OS</span> <span style="font-size:11px;color:#78927e;font-weight:400">// kernel startup</span></div>
+    <div class="boot-log" id="bootLog">HOJAEOS BIOS v1.19<br>Initializing virtual workstation...</div>
+    <div class="boot-progress"><span id="bootProgress"></span></div>
+    <button class="login-skip" id="bootSkip" type="button" style="margin-top:18px">SKIP BOOT →</button>
+    <div class="login-panel" id="loginPanel">
+      <div class="login-avatar">⌁</div>
+      <div class="login-title">Welcome back</div>
+      <div class="login-sub">HOJAEOS SECURE WORKSTATION</div>
+      <div class="login-user" id="loginUser"></div>
+      <div class="login-status" id="loginStatus">Authenticating user<span class="login-dots"></span></div>
+      <button class="login-skip" id="loginSkip" type="button">SKIP INTRO →</button>
+    </div>
+  </div>
+</div>
+<div class="desktop" id="desktop">
+  <div class="topbar">
+    <div class="top-left"><span class="activities">● HOJAE OS</span><span class="topitem" id="activeApp">Desktop</span></div>
+    <div class="top-right"><span class="status">● SYSTEM ONLINE</span><span class="topitem" id="clock">--:--</span><span class="topitem">▰ 100%</span></div>
+  </div>
+
+  <div class="desktop-icons">
+    <button class="desk-icon" data-open="home"><span class="glyph">🏠</span>Home</button>
+    <button class="desk-icon" data-open="files"><span class="glyph">📁</span>Portfolio</button>
+    <button class="desk-icon" data-open="terminal"><span class="glyph">▣</span>Terminal</button>
+    <button class="desk-icon" data-open="projects"><span class="glyph">🗂️</span>Projects</button>
+    <button class="desk-icon" data-open="about"><span class="glyph">👤</span>About Me</button>
+    <button class="desk-icon" data-open="contact"><span class="glyph">✉️</span>Contact</button>
+  </div>
+
+  <div class="center-mark"><div class="os">hojae<span>OS</span></div><p>PERSONAL SECURITY WORKSTATION</p></div>
+  <div class="toast" id="toast">Application launched</div>
+
+  <section class="window" id="mainWindow">
+    <div class="titlebar" id="dragBar"><div class="win-title"><span id="appIcon">⌂</span><span id="windowTitle">Welcome — hojaeOS</span></div><div class="win-controls"><button id="minimize" title="Minimize">−</button><button id="maximize" title="Maximize">□</button><button id="close" title="Close">×</button></div></div>
+    <div class="win-body" id="windowContent"></div>
+  </section>
+
+  <nav class="dock" aria-label="Application dock">
+    <button data-open="home">⌂<span class="tooltip">Home</span></button>
+    <button data-open="files">📁<span class="tooltip">Portfolio</span></button>
+    <button data-open="terminal">▣<span class="tooltip">Terminal</span></button>
+    <button data-open="projects">🗂<span class="tooltip">Projects</span></button>
+    <button data-open="about">👤<span class="tooltip">About</span></button>
+    <button data-open="contact">✉<span class="tooltip">Contact</span></button>
+  </nav>
+</div>
+<script>
+const content={
+home:`<div class="hero-line">HOJAE OS / WELCOME SESSION</div><div class="hero-title">Hello, I'm<br><span>Hojae_119</span></div><p class="intro">리눅스 데스크톱 환경에서 영감을 받은 개인 포트폴리오입니다.<br>정보보호 전공과 CERT 관련 경험을 바탕으로 보안관제, 네트워크 분석부터 악성코드 분석과 리버스 엔지니어링까지 역량을 확장하고 있습니다.</p><div class="quick"><button class="btn" data-open="projects">OPEN PROJECTS ↗</button><button class="btn" data-open="about">USER PROFILE</button><button class="btn" data-open="terminal">LAUNCH TERMINAL</button></div><div class="stats"><div class="stat"><b>01</b><small>SECURITY MONITORING</small></div><div class="stat"><b>02</b><small>AI / DETECTION PROJECTS</small></div><div class="stat"><b>03</b><small>MALWARE RESEARCH</small></div></div><footer>hojae@workstation:~$ session ready</footer>`,
+about:`<h2>USER PROFILE / ABOUT ME</h2><div class="profile-grid"><div><h3>Who am I?</h3><p>정보보호를 전공하고 CERT 관련 업무 환경을 경험하며 네트워크와 시스템 보안에 관심을 키웠습니다. 로그와 행위를 분석해 문제의 원인을 파악하는 보안 분석가를 목표로 합니다.</p><p>현재 악성코드 분석, 리버스 엔지니어링, 탐지 룰 작성 역량을 중심으로 학습과 프로젝트를 확장하고 있습니다.</p></div><div><h3>Background</h3><p><b>Education</b><br>서원대학교 정보보호학과 졸업</p><p><b>Experience</b><br>CERT 관련 업무 경험 · 보안 이벤트 및 네트워크 관제 관심</p><p><b>Career focus</b><br>Malware Analysis / Reverse Engineering / Threat Detection</p></div></div><footer>/home/hojae/profile.txt</footer>`,
+skills:`<h2>INSTALLED PACKAGES / SKILLS</h2><div class="cards"><div class="card"><span class="tag">SECURITY</span><h3>Security Monitoring</h3><div class="chips"><span class="chip">Splunk</span><span class="chip">Log Analysis</span><span class="chip">Firewall</span><span class="chip">eWalker</span></div></div><div class="card"><span class="tag">SYSTEM</span><h3>System & Network</h3><div class="chips"><span class="chip">Linux</span><span class="chip">TCP/IP</span><span class="chip">SSH</span></div></div><div class="card"><span class="tag">DEVELOPMENT</span><h3>Development</h3><div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">HTML/CSS</span><span class="chip">YOLOv8</span></div></div><div class="card"><span class="tag">RESEARCH</span><h3>Security Research</h3><div class="chips"><span class="chip">YARA</span><span class="chip">Malware Analysis</span><span class="chip">Reverse Engineering</span><span class="chip">Threat Hunting</span></div></div><div class="card"><span class="tag">AI / ML</span><h3>AI Projects</h3><div class="chips"><span class="chip">Computer Vision</span><span class="chip">Object Detection</span></div></div><div class="card"><span class="tag">IN PROGRESS</span><h3>Currently Learning</h3><div class="chips"><span class="chip">Ghidra</span><span class="chip">Assembly</span><span class="chip">PE Analysis</span><span class="chip">YARA Rules</span></div></div></div><footer>sudo apt list --installed | grep skills</footer>`,
+projects:`<h2>/home/hojae/projects</h2><div class="cards"><div class="card"><span class="tag">SIEM / MONITORING</span><h3>Integrated Security Monitoring Dashboard</h3><p>Splunk 기반 방화벽 및 웹 보안 로그 통합 조회, 도메인·URL 이벤트 분석과 관제 화면 구성 연구.</p></div><div class="card"><span class="tag">AI / COMPUTER VISION</span><h3>YOLOv8 Ship Detection</h3><p>YOLOv8 기반 선박 객체 탐지 모델 학습 및 선박 유형별 탐지 성능 검토.</p></div><div class="card"><span class="tag">AI / ACOUSTIC</span><h3>Underwater Acoustic Classification</h3><p>함정 음향 신호 식별을 활용한 수중 감시 고도화 아이디어와 신호 특성 시각화 UI 설계.</p></div><div class="card"><span class="tag">MALWARE / RESEARCH</span><h3>Malware Analysis Lab</h3><p>격리 환경에서 정적·동적 분석 절차, 행위 관찰, IOC 정리 및 분석 보고서 작성 역량 확장.</p></div><div class="card"><span class="tag">DETECTION ENGINEERING</span><h3>YARA Detection Rules</h3><p>파일 특성 및 패턴 기반 탐지 규칙 작성, 오탐 가능성과 탐지 범위 검증.</p></div><div class="card"><span class="tag">LINUX / NETWORK</span><h3>Linux Security Practice</h3><p>Linux 시스템 관리, 서비스 확인, 접근 통제와 네트워크 기초 분석 실습.</p></div></div><footer>6 directories listed — project details and evidence to be added</footer>`,
+files:`<h2>FILE MANAGER / PORTFOLIO</h2><div class="cards"><div class="card"><span class="tag">DIRECTORY</span><h3>📁 about/</h3><p>profile, education, career direction</p><br><button class="btn" data-open="about">Open folder</button></div><div class="card"><span class="tag">DIRECTORY</span><h3>📁 skills/</h3><p>tools, technologies, learning roadmap</p><br><button class="btn" data-open="skills">Open folder</button></div><div class="card"><span class="tag">DIRECTORY</span><h3>📁 projects/</h3><p>selected technical projects and research</p><br><button class="btn" data-open="projects">Open folder</button></div><div class="card"><span class="tag">DIRECTORY</span><h3>📁 contact/</h3><p>contact and collaboration</p><br><button class="btn" data-open="contact">Open folder</button></div></div><footer>/home/hojae/portfolio</footer>`,
+terminal:`<h2>TERMINAL — bash</h2><div class="terminal-body" id="termOut">Welcome to hojaeOS [Version 1.0]<br>Type <span class="prompt">help</span> to list available commands.<br><br><span class="prompt">hojae@workstation</span>:<span style="color:#8ab99a">~</span>$ <span class="prompt">_</span></div><div class="terminal-input"><input id="termInput" placeholder="type a command (help, whoami, ls, skills, projects, clear)"><button id="termRun">RUN</button></div><footer>GNU bash-inspired portfolio shell · simulated commands only</footer>`,
+contact:`<h2>CONTACT / NETWORK</h2><div class="card"><span class="tag">MAIL CLIENT</span><h3>Let's connect.</h3><p>협업 및 채용 관련 연락을 기다립니다. 배포 전에 아래 이메일 주소를 실제 공개 가능한 주소로 변경해 주세요.</p><br><a class="btn" href="mailto:YOUR_EMAIL@example.com">COMPOSE EMAIL ↗</a></div><footer>Replace YOUR_EMAIL@example.com in index.html</footer>`
+};
+const titles={home:["⌂","Welcome — hojaeOS"],about:["👤","User Profile"],skills:["▤","Installed Packages"],projects:["🗂","Projects — File Manager"],files:["📁","Portfolio — File Manager"],terminal:["▣","Terminal — bash"],contact:["✉","Contact"]};
+const win=document.getElementById('mainWindow'), body=document.getElementById('windowContent');
+function openApp(name){if(!content[name])name='home';body.innerHTML=content[name];document.getElementById('appIcon').textContent=titles[name][0];document.getElementById('windowTitle').textContent=titles[name][1];document.getElementById('activeApp').textContent=titles[name][1];win.classList.remove('hidden');document.querySelectorAll('.dock button').forEach(b=>b.classList.toggle('active',b.dataset.open===name));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openApp(b.dataset.open));if(name==='terminal')setupTerminal();}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.open)));
+document.getElementById('close').onclick=()=>{win.classList.add('hidden');document.getElementById('activeApp').textContent='Desktop'};
+document.getElementById('minimize').onclick=()=>win.classList.add('hidden');
+document.getElementById('maximize').onclick=()=>win.classList.toggle('max');
+function setupTerminal(){const inp=document.getElementById('termInput'),out=document.getElementById('termOut');function run(){let c=inp.value.trim().toLowerCase();if(!c)return;let res={help:'Available: help, whoami, pwd, ls, skills, projects, date, clear',whoami:'Hojae_119 — Cybersecurity portfolio owner',pwd:'/home/hojae',ls:'about/  skills/  projects/  security-lab/  contact/',skills:'Splunk  Linux  Python  JavaScript  TCP/IP  YOLOv8\\nLearning: YARA  Ghidra  Assembly  PE analysis',projects:'security-dashboard/  yolo-ship-detection/  acoustic-ai/  malware-lab/  yara-rules/',date:new Date().toString()};if(c==='clear')out.innerHTML='';else out.innerHTML+='<br><span class="prompt">hojae@workstation</span>:~$ '+escapeHtml(c)+'<br>'+(res[c]||'bash: '+escapeHtml(c)+': command not found')+'<br><span class="prompt">hojae@workstation</span>:~$ _';inp.value='';out.scrollTop=out.scrollHeight;}document.getElementById('termRun').onclick=run;inp.addEventListener('keydown',e=>{if(e.key==='Enter')run();});}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function clock(){document.getElementById('clock').textContent=new Intl.DateTimeFormat('ko-KR',{weekday:'short',hour:'2-digit',minute:'2-digit'}).format(new Date())}clock();setInterval(clock,15000);
+openApp('home');
+// Reliable boot/login flow: also works if a mobile browser throttles timers.
+(function bootSequence(){
+ const screen=document.getElementById('bootScreen');
+ const log=document.getElementById('bootLog');
+ const progress=document.getElementById('bootProgress');
+ const panel=document.getElementById('loginPanel');
+ const user=document.getElementById('loginUser');
+ const status=document.getElementById('loginStatus');
+ const desktop=document.getElementById('desktop');
+ const lines=['[  OK  ] Starting kernel initialization','[  OK  ] Mounting virtual file systems','[  OK  ] Loading network services','[  OK  ] Starting security workstation','[  OK  ] Launching graphical session'];
+ let finished=false, bootTimer=null, typeTimer=null, loginTimer=null;
+ function enterDesktop(){
+   if(finished)return; finished=true;
+   clearInterval(bootTimer); clearInterval(typeTimer); clearTimeout(loginTimer);
+   desktop.classList.add('ready'); screen.classList.add('fade');
+   setTimeout(()=>{if(screen.isConnected)screen.remove();},850);
+ }
+ function showLogin(){
+   if(finished || panel.classList.contains('show'))return;
+   log.style.display='none'; progress.parentElement.style.display='none';
+   document.getElementById('bootSkip').style.display='none';
+   panel.classList.add('show');
+   const name='hojae_119'; let n=0;
+   typeTimer=setInterval(()=>{
+     if(finished){clearInterval(typeTimer);return;}
+     user.textContent=name.slice(0,++n);
+     if(n>=name.length){
+       clearInterval(typeTimer);
+       status.innerHTML='Authenticating user<span class="login-dots"></span>';
+       loginTimer=setTimeout(enterDesktop,850);
+     }
+   },100);
+ }
+ document.getElementById('loginSkip').addEventListener('click',enterDesktop);
+ document.getElementById('bootSkip').addEventListener('click',showLogin);
+ let i=0;
+ bootTimer=setInterval(()=>{
+   if(finished){clearInterval(bootTimer);return;}
+   i++;
+   log.innerHTML=lines.slice(0,i).map(x=>'<span class="ok">'+x+'</span>').join('<br>');
+   progress.style.width=(i/lines.length*100)+'%';
+   if(i>=lines.length){clearInterval(bootTimer);setTimeout(showLogin,300);}
+ },300);
+ // Hard fallback: never leave the visitor stuck on the boot screen.
+ setTimeout(enterDesktop,8000);
+})();
+// Window drag support (desktop-sized screens)
+const bar=document.getElementById('dragBar');let drag=null;
+bar.addEventListener('pointerdown',e=>{if(matchMedia('(max-width: 650px)').matches||e.pointerType==='touch'||e.target.closest('button')||win.classList.contains('max'))return;const r=win.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId);});
+bar.addEventListener('pointermove',e=>{if(!drag)return;win.style.left=(e.clientX-drag.x+win.offsetWidth/2)+'px';win.style.top=(e.clientY-drag.y+win.offsetHeight/2)+'px';win.style.transform='translate(-50%,-50%)';});
+bar.addEventListener('pointerup',()=>drag=null);
+</script>
+</body></html>
