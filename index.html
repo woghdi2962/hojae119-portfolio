@@ -199,8 +199,7 @@ function setupFileManager(){const view=document.getElementById('fmView');const d
 
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function clock(){document.getElementById('clock').textContent=new Intl.DateTimeFormat('ko-KR',{weekday:'short',hour:'2-digit',minute:'2-digit'}).format(new Date())}clock();setInterval(clock,15000);
-openApp('home');
-try{const saved=JSON.parse(localStorage.getItem('hojaeSettings')||'null');if(saved)applySettings(saved);}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem('hojaeSettings')||'null');if(saved&&typeof saved==='object'&&!Array.isArray(saved))applySettings(saved);}catch(e){}
 // Reliable boot/login flow: also works if a mobile browser throttles timers.
 (function bootSequence(){
  const screen=document.getElementById('bootScreen');
@@ -249,6 +248,7 @@ try{const saved=JSON.parse(localStorage.getItem('hojaeSettings')||'null');if(sav
 })();
 // Independent single-instance PDF.js app window.
 const pdfWin=document.getElementById('pdfWindow'),pdfStage=document.getElementById('pdfStage'),pdfStatus=document.getElementById('pdfStatus');
+openApp('home');
 let pdfDoc=null,pdfPageNum=1,pdfScale=1,pdfFitMode='width',pdfLoading=false,pdfToken=0,pdfRenderTask=null,pdfPageProxy=null;
 function pdfMsg(t,retry=false){pdfStage.replaceChildren();const d=document.createElement('div');d.className='pdf-message';d.textContent=t;pdfStage.append(d);if(retry){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='RETRY';b.addEventListener('click',()=>{pdfDoc=null;openPdfViewer();});pdfStage.append(b);}}
 function pdfState(t,n){pdfStatus.textContent=t;document.getElementById('pdfProgress').textContent=(n||0)+'%';}
